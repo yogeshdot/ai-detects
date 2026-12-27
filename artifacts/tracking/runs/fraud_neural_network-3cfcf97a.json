@@ -1,0 +1,224 @@
+{
+  "run_id": "fraud_neural_network-3cfcf97a",
+  "experiment_name": "fraud_detection",
+  "run_name": "fraud_neural_network",
+  "status": "FINISHED",
+  "timestamp_utc": "2026-12-25T16:21:51.831879+00:00",
+  "duration_seconds": 3.995,
+  "backends_used": [
+    "local_json",
+    "wandb_offline"
+  ],
+  "tags": {
+    "model_type": "neural_network"
+  },
+  "params": {
+    "backend": "sklearn_mlp_classifier_fallback",
+    "note": "TensorFlow not installed in local runtime; architecture mirrors 64-32 ReLU MLP",
+    "hidden_layer_sizes": "64,32",
+    "alpha": 0.001,
+    "epochs_run": 27,
+    "threshold_tuned_on": "chronological_val_slice"
+  },
+  "metrics": {
+    "threshold": 0.23,
+    "precision": 0.4607,
+    "recall": 0.5116,
+    "f1": 0.4848,
+    "pr_auc": 0.4847,
+    "roc_auc": 0.8753
+  },
+  "epoch_history": [
+    {
+      "step": 1,
+      "train_loss": 0.30357581626890534
+    },
+    {
+      "step": 2,
+      "train_loss": 0.18206200803645972
+    },
+    {
+      "step": 3,
+      "train_loss": 0.15949721638914777
+    },
+    {
+      "step": 4,
+      "train_loss": 0.14972521289839882
+    },
+    {
+      "step": 5,
+      "train_loss": 0.14474184701169918
+    },
+    {
+      "step": 6,
+      "train_loss": 0.14163165288819693
+    },
+    {
+      "step": 7,
+      "train_loss": 0.13934806805170452
+    },
+    {
+      "step": 8,
+      "train_loss": 0.1379147286419836
+    },
+    {
+      "step": 9,
+      "train_loss": 0.13629034398152953
+    },
+    {
+      "step": 10,
+      "train_loss": 0.13539140259529278
+    },
+    {
+      "step": 11,
+      "train_loss": 0.13426860951137237
+    },
+    {
+      "step": 12,
+      "train_loss": 0.13363666229484406
+    },
+    {
+      "step": 13,
+      "train_loss": 0.13234810392766638
+    },
+    {
+      "step": 14,
+      "train_loss": 0.13112709215969645
+    },
+    {
+      "step": 15,
+      "train_loss": 0.13131908944345833
+    },
+    {
+      "step": 16,
+      "train_loss": 0.13001989829907984
+    },
+    {
+      "step": 17,
+      "train_loss": 0.13012866923192862
+    },
+    {
+      "step": 18,
+      "train_loss": 0.1294922404084876
+    },
+    {
+      "step": 19,
+      "train_loss": 0.12862765336823143
+    },
+    {
+      "step": 20,
+      "train_loss": 0.1292172344044795
+    },
+    {
+      "step": 1,
+      "train_loss": 0.2865966141446826
+    },
+    {
+      "step": 2,
+      "train_loss": 0.1729015183985757
+    },
+    {
+      "step": 3,
+      "train_loss": 0.15498054276515877
+    },
+    {
+      "step": 4,
+      "train_loss": 0.14627841060109775
+    },
+    {
+      "step": 5,
+      "train_loss": 0.14222140078188417
+    },
+    {
+      "step": 6,
+      "train_loss": 0.13984237435673597
+    },
+    {
+      "step": 7,
+      "train_loss": 0.13852198155186127
+    },
+    {
+      "step": 8,
+      "train_loss": 0.1364449829956307
+    },
+    {
+      "step": 9,
+      "train_loss": 0.1348706661615995
+    },
+    {
+      "step": 10,
+      "train_loss": 0.1338146671088898
+    },
+    {
+      "step": 11,
+      "train_loss": 0.1331820275001836
+    },
+    {
+      "step": 12,
+      "train_loss": 0.13251132222443346
+    },
+    {
+      "step": 13,
+      "train_loss": 0.13158718747180811
+    },
+    {
+      "step": 14,
+      "train_loss": 0.13082427164000687
+    },
+    {
+      "step": 15,
+      "train_loss": 0.13092984092503898
+    },
+    {
+      "step": 16,
+      "train_loss": 0.1300926190136907
+    },
+    {
+      "step": 17,
+      "train_loss": 0.12907071116490865
+    },
+    {
+      "step": 18,
+      "train_loss": 0.12862000579017482
+    },
+    {
+      "step": 19,
+      "train_loss": 0.12862575075200994
+    },
+    {
+      "step": 20,
+      "train_loss": 0.12819643260709687
+    },
+    {
+      "step": 21,
+      "train_loss": 0.12718120267079797
+    },
+    {
+      "step": 22,
+      "train_loss": 0.12697330823034708
+    },
+    {
+      "step": 23,
+      "train_loss": 0.12680888340305727
+    },
+    {
+      "step": 24,
+      "train_loss": 0.12631542047256586
+    },
+    {
+      "step": 25,
+      "train_loss": 0.12596217847166843
+    },
+    {
+      "step": 26,
+      "train_loss": 0.1252156023081648
+    },
+    {
+      "step": 27,
+      "train_loss": 0.12534345354855322
+    }
+  ],
+  "artifacts": [
+    "C:\\Users\\yoges\\.gemini\\antigravity\\scratch\\banking-risk-copilot\\artifacts\\models\\fraud_nn.joblib"
+  ]
+}

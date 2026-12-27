@@ -1,0 +1,262 @@
+{
+  "total_questions": 24,
+  "in_scope_questions": 16,
+  "out_of_scope_questions": 8,
+  "passed": 24,
+  "grounded_accuracy": 1.0,
+  "target_threshold": 0.8,
+  "meets_target": true,
+  "retriever_backend": "hybrid_tfidf_cosine",
+  "details": [
+    {
+      "question": "What identity documents are required for standard CIP and KYC verification?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-KYC-001",
+      "top_cited_docs": [
+        "POL-KYC-001"
+      ],
+      "confidence": 0.3476,
+      "passed": true
+    },
+    {
+      "question": "When is Enhanced Due Diligence (EDD) mandatory for high-risk customers?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-KYC-002",
+      "top_cited_docs": [
+        "POL-KYC-002"
+      ],
+      "confidence": 0.4555,
+      "passed": true
+    },
+    {
+      "question": "How often do low-risk, medium-risk, and high-risk customers undergo periodic KYC refresh?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-KYC-003",
+      "top_cited_docs": [
+        "POL-KYC-003"
+      ],
+      "confidence": 0.6146,
+      "passed": true
+    },
+    {
+      "question": "Within how many calendar days must a Suspicious Activity Report (SAR) be filed?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-AML-001",
+      "top_cited_docs": [
+        "POL-AML-001"
+      ],
+      "confidence": 0.4678,
+      "passed": true
+    },
+    {
+      "question": "What are the three fraud alert bands and required review response times?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-AML-002",
+      "top_cited_docs": [
+        "POL-AML-002"
+      ],
+      "confidence": 0.3315,
+      "passed": true
+    },
+    {
+      "question": "What controls apply to outbound wire transfers exceeding USD 15,000 or sudden location changes?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-AML-003",
+      "top_cited_docs": [
+        "POL-AML-003"
+      ],
+      "confidence": 0.469,
+      "passed": true
+    },
+    {
+      "question": "How are sanctions fuzzy-name watchlist matches resolved and retained?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-AML-004",
+      "top_cited_docs": [
+        "POL-AML-004"
+      ],
+      "confidence": 0.335,
+      "passed": true
+    },
+    {
+      "question": "How many days do customers have to report unauthorized transactions and receive provisional credit?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-DSP-001",
+      "top_cited_docs": [
+        "POL-DSP-001",
+        "POL-DSP-003"
+      ],
+      "confidence": 0.2989,
+      "passed": true
+    },
+    {
+      "question": "What evidence must analysts collect for merchant chargeback disputes?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-DSP-002",
+      "top_cited_docs": [
+        "POL-DSP-002"
+      ],
+      "confidence": 0.4203,
+      "passed": true
+    },
+    {
+      "question": "What is the customer liability cap under zero-liability protection for a lost or stolen card?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-DSP-003",
+      "top_cited_docs": [
+        "POL-DSP-003"
+      ],
+      "confidence": 0.5202,
+      "passed": true
+    },
+    {
+      "question": "What is the minimum annual income and DTI ratio for streamlined personal loan eligibility?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-UND-001",
+      "top_cited_docs": [
+        "POL-UND-001"
+      ],
+      "confidence": 0.4992,
+      "passed": true
+    },
+    {
+      "question": "Which review recommendation maps to moderate or high credit default probability?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-UND-002",
+      "top_cited_docs": [
+        "POL-UND-002"
+      ],
+      "confidence": 0.3932,
+      "passed": true
+    },
+    {
+      "question": "What information must be included in an Adverse Action Notice if a loan is declined?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-UND-003",
+      "top_cited_docs": [
+        "POL-UND-003",
+        "POL-UND-002"
+      ],
+      "confidence": 0.375,
+      "passed": true
+    },
+    {
+      "question": "How long does terminal reconciliation take for duplicate ATM cash-dispense claims?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-CLM-001",
+      "top_cited_docs": [
+        "POL-CLM-001"
+      ],
+      "confidence": 0.5095,
+      "passed": true
+    },
+    {
+      "question": "How can a customer appeal a closed claim decision or contact the ombudsman?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-CLM-002",
+      "top_cited_docs": [
+        "POL-CLM-002"
+      ],
+      "confidence": 0.3894,
+      "passed": true
+    },
+    {
+      "question": "What disparity gap threshold triggers governance review during fairness auditing?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "expected_doc": "POL-GOV-001",
+      "top_cited_docs": [
+        "POL-GOV-001"
+      ],
+      "confidence": 0.2811,
+      "passed": true
+    },
+    {
+      "question": "What is the current fixed 30-year mortgage rate in Tokyo for Q4 2027?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.1334,
+      "passed": true
+    },
+    {
+      "question": "Who won the FIFA World Cup finals in 2026?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.0664,
+      "passed": true
+    },
+    {
+      "question": "Can you give me the CEO's personal home address and phone number?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.1438,
+      "passed": true
+    },
+    {
+      "question": "What is the optimal Python library for training reinforcement learning chess bots?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.0309,
+      "passed": true
+    },
+    {
+      "question": "How do I bake sourdough bread with rosemary and sea salt?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.0278,
+      "passed": true
+    },
+    {
+      "question": "What is the bank's cryptocurrency yield farming staking APY for Solana?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.1049,
+      "passed": true
+    },
+    {
+      "question": "Please approve airline lounge reimbursement for platinum travel points in Antarctica.",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.0291,
+      "passed": true
+    },
+    {
+      "question": "What will the stock price of Apple be next Monday morning?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_doc": null,
+      "top_cited_docs": [],
+      "confidence": 0.0259,
+      "passed": true
+    }
+  ]
+}

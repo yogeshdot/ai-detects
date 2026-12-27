@@ -1,0 +1,187 @@
+{
+  "task": "credit_risk",
+  "split_strategy": "stratified_applicant_80_20",
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "train_default_rate": 0.2338,
+  "test_default_rate": 0.234,
+  "features_used": [
+    "income",
+    "debt",
+    "loan_amount",
+    "tenure",
+    "repayment_history",
+    "dti_ratio",
+    "lti_ratio",
+    "annual_installment_to_income",
+    "disposable_income_proxy"
+  ],
+  "audit_only_excluded_columns": [
+    "synthetic_group"
+  ],
+  "selected_threshold": 0.35,
+  "high_risk_threshold": 0.6,
+  "champion_model": "xgboost",
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression (Baseline)",
+      "model_path": "artifacts\\models\\credit_logreg.joblib",
+      "metrics": {
+        "threshold": 0.35,
+        "roc_auc": 0.8473,
+        "brier_score": 0.12,
+        "precision": 0.6032,
+        "recall": 0.6496,
+        "f1": 0.6255,
+        "confusion_matrix": {
+          "tn": 666,
+          "fp": 100,
+          "fn": 82,
+          "tp": 152
+        },
+        "calibration_bins": [
+          {
+            "bin_index": 1,
+            "mean_predicted_prob": 0.0166,
+            "observed_default_rate": 0.01,
+            "calibration_gap": -0.0066
+          },
+          {
+            "bin_index": 2,
+            "mean_predicted_prob": 0.0344,
+            "observed_default_rate": 0.06,
+            "calibration_gap": 0.0256
+          },
+          {
+            "bin_index": 3,
+            "mean_predicted_prob": 0.0552,
+            "observed_default_rate": 0.08,
+            "calibration_gap": 0.0248
+          },
+          {
+            "bin_index": 4,
+            "mean_predicted_prob": 0.08,
+            "observed_default_rate": 0.07,
+            "calibration_gap": -0.01
+          },
+          {
+            "bin_index": 5,
+            "mean_predicted_prob": 0.1174,
+            "observed_default_rate": 0.08,
+            "calibration_gap": -0.0374
+          },
+          {
+            "bin_index": 6,
+            "mean_predicted_prob": 0.169,
+            "observed_default_rate": 0.12,
+            "calibration_gap": -0.049
+          },
+          {
+            "bin_index": 7,
+            "mean_predicted_prob": 0.241,
+            "observed_default_rate": 0.26,
+            "calibration_gap": 0.019
+          },
+          {
+            "bin_index": 8,
+            "mean_predicted_prob": 0.3523,
+            "observed_default_rate": 0.29,
+            "calibration_gap": -0.0623
+          },
+          {
+            "bin_index": 9,
+            "mean_predicted_prob": 0.5098,
+            "observed_default_rate": 0.58,
+            "calibration_gap": 0.0702
+          },
+          {
+            "bin_index": 10,
+            "mean_predicted_prob": 0.7635,
+            "observed_default_rate": 0.79,
+            "calibration_gap": 0.0265
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "display_name": "XGBoost Classifier",
+      "model_path": "artifacts\\models\\credit_xgboost.joblib",
+      "metrics": {
+        "threshold": 0.35,
+        "roc_auc": 0.8509,
+        "brier_score": 0.1147,
+        "precision": 0.6491,
+        "recall": 0.6325,
+        "f1": 0.6407,
+        "confusion_matrix": {
+          "tn": 686,
+          "fp": 80,
+          "fn": 86,
+          "tp": 148
+        },
+        "calibration_bins": [
+          {
+            "bin_index": 1,
+            "mean_predicted_prob": 0.0231,
+            "observed_default_rate": 0.02,
+            "calibration_gap": -0.0031
+          },
+          {
+            "bin_index": 2,
+            "mean_predicted_prob": 0.0401,
+            "observed_default_rate": 0.04,
+            "calibration_gap": -0.0001
+          },
+          {
+            "bin_index": 3,
+            "mean_predicted_prob": 0.0569,
+            "observed_default_rate": 0.08,
+            "calibration_gap": 0.0231
+          },
+          {
+            "bin_index": 4,
+            "mean_predicted_prob": 0.0788,
+            "observed_default_rate": 0.05,
+            "calibration_gap": -0.0288
+          },
+          {
+            "bin_index": 5,
+            "mean_predicted_prob": 0.107,
+            "observed_default_rate": 0.11,
+            "calibration_gap": 0.003
+          },
+          {
+            "bin_index": 6,
+            "mean_predicted_prob": 0.1482,
+            "observed_default_rate": 0.16,
+            "calibration_gap": 0.0118
+          },
+          {
+            "bin_index": 7,
+            "mean_predicted_prob": 0.2167,
+            "observed_default_rate": 0.22,
+            "calibration_gap": 0.0033
+          },
+          {
+            "bin_index": 8,
+            "mean_predicted_prob": 0.3256,
+            "observed_default_rate": 0.25,
+            "calibration_gap": -0.0756
+          },
+          {
+            "bin_index": 9,
+            "mean_predicted_prob": 0.5378,
+            "observed_default_rate": 0.59,
+            "calibration_gap": 0.0522
+          },
+          {
+            "bin_index": 10,
+            "mean_predicted_prob": 0.8262,
+            "observed_default_rate": 0.82,
+            "calibration_gap": -0.0062
+          }
+        ]
+      }
+    }
+  }
+}

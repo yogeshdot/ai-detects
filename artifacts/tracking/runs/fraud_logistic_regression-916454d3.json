@@ -1,0 +1,33 @@
+{
+  "run_id": "fraud_logistic_regression-916454d3",
+  "experiment_name": "fraud_detection",
+  "run_name": "fraud_logistic_regression",
+  "status": "FINISHED",
+  "timestamp_utc": "2026-12-25T16:18:26.696527+00:00",
+  "duration_seconds": 22.373,
+  "backends_used": [
+    "local_json",
+    "wandb_offline"
+  ],
+  "tags": {
+    "model_type": "baseline"
+  },
+  "params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "metrics": {
+    "threshold": 0.72,
+    "precision": 0.0938,
+    "recall": 0.2903,
+    "f1": 0.1417,
+    "pr_auc": 0.0793,
+    "roc_auc": 0.7702
+  },
+  "epoch_history": [],
+  "artifacts": [
+    "C:\\Users\\yoges\\.gemini\\antigravity\\scratch\\banking-risk-copilot\\artifacts\\models\\fraud_logreg.joblib"
+  ]
+}

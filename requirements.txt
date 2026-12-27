@@ -1,0 +1,33 @@
+# Core data & numerics
+numpy>=1.26.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+scipy>=1.12.0
+
+# Machine learning
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+joblib>=1.3.0
+# Optional deep learning backend for fraud neural network (falls back cleanly to MLPClassifier if absent)
+tensorflow>=2.16.0; python_version < "3.13"
+
+# Language / Grounded RAG layer
+sentence-transformers>=2.6.0
+langchain-core>=0.2.0
+langchain-text-splitters>=0.2.0
+
+# Experiment tracking (supports local MLflow file store & W&B offline mode)
+mlflow>=2.12.0
+wandb>=0.16.0
+
+# Serving & analyst UI
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.6.0
+gradio>=4.25.0
+
+# Visualization & reporting
+matplotlib>=3.8.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0

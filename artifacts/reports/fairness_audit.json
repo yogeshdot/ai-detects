@@ -1,0 +1,86 @@
+{
+  "audit_type": "post_hoc_credit_fairness",
+  "champion_model": "xgboost",
+  "audit_column": "synthetic_group",
+  "excluded_from_training": true,
+  "threshold": 0.35,
+  "governance_gap_alert_threshold": 0.1,
+  "overall": {
+    "sample_count": 1000,
+    "tpr": 0.6325,
+    "fpr": 0.1044,
+    "selection_rate": 0.228,
+    "base_default_rate": 0.234
+  },
+  "disparity_gaps": {
+    "tpr_gap_max_minus_min": 0.07,
+    "fpr_gap_max_minus_min": 0.0919,
+    "selection_rate_gap_max_minus_min": 0.0885,
+    "exceeds_governance_threshold": false
+  },
+  "groups": [
+    {
+      "synthetic_group": "Group_A",
+      "sample_count": 413,
+      "base_default_rate": 0.1913,
+      "mean_predicted_prob": 0.2089,
+      "selection_rate": 0.201,
+      "tpr": 0.6582,
+      "fpr": 0.0928,
+      "roc_auc": 0.8849,
+      "tn": 303,
+      "fp": 31,
+      "fn": 27,
+      "tp": 52
+    },
+    {
+      "synthetic_group": "Group_B",
+      "sample_count": 269,
+      "base_default_rate": 0.2528,
+      "mean_predicted_prob": 0.2352,
+      "selection_rate": 0.2119,
+      "tpr": 0.5882,
+      "fpr": 0.0846,
+      "roc_auc": 0.8242,
+      "tn": 184,
+      "fp": 17,
+      "fn": 28,
+      "tp": 40
+    },
+    {
+      "synthetic_group": "Group_C",
+      "sample_count": 204,
+      "base_default_rate": 0.2843,
+      "mean_predicted_prob": 0.269,
+      "selection_rate": 0.2696,
+      "tpr": 0.6552,
+      "fpr": 0.1164,
+      "roc_auc": 0.847,
+      "tn": 129,
+      "fp": 17,
+      "fn": 20,
+      "tp": 38
+    },
+    {
+      "synthetic_group": "Group_D",
+      "sample_count": 114,
+      "base_default_rate": 0.2544,
+      "mean_predicted_prob": 0.2772,
+      "selection_rate": 0.2895,
+      "tpr": 0.6207,
+      "fpr": 0.1765,
+      "roc_auc": 0.7858,
+      "tn": 70,
+      "fp": 15,
+      "fn": 11,
+      "tp": 18
+    }
+  ],
+  "limitations": [
+    "All cohorts (`synthetic_group`) are fictional and synthetically generated; results do NOT imply fairness or compliance for real protected classes.",
+    "Excluding `synthetic_group` from training removes direct group usage (fairness through unawareness) but does not eliminate indirect proxy correlation via income, debt-to-income, or repayment history.",
+    "Subgroup sample sizes on the 20% held-out split introduce sampling variance in TPR/FPR estimates.",
+    "Equalizing TPR and FPR simultaneously across groups with differing base rates is mathematically impossible (impossibility theorem of fairness metrics).",
+    "Mitigation requires human underwriting oversight, periodic threshold calibration reviews, and formal legal/compliance governance outside this prototype."
+  ]
+}

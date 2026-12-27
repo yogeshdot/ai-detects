@@ -1,0 +1,75 @@
+{
+  "run_id": "fraud_neural_network-b02eb9c4",
+  "experiment_name": "fraud_detection",
+  "run_name": "fraud_neural_network",
+  "status": "FINISHED",
+  "timestamp_utc": "2026-12-25T16:18:31.641818+00:00",
+  "duration_seconds": 1.66,
+  "backends_used": [
+    "local_json",
+    "wandb_offline"
+  ],
+  "tags": {
+    "model_type": "neural_network"
+  },
+  "params": {
+    "backend": "sklearn_mlp_classifier_fallback",
+    "note": "TensorFlow not installed in local runtime; architecture mirrors 64-32 ReLU MLP",
+    "hidden_layer_sizes": "64,32",
+    "alpha": 0.001,
+    "epochs_run": 10
+  },
+  "metrics": {
+    "threshold": 0.15,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 0.0081,
+    "roc_auc": 0.5037
+  },
+  "epoch_history": [
+    {
+      "step": 1,
+      "train_loss": 0.19491879427620074
+    },
+    {
+      "step": 2,
+      "train_loss": 0.07943353526896466
+    },
+    {
+      "step": 3,
+      "train_loss": 0.06981248994819608
+    },
+    {
+      "step": 4,
+      "train_loss": 0.06617873390095687
+    },
+    {
+      "step": 5,
+      "train_loss": 0.06407190741301282
+    },
+    {
+      "step": 6,
+      "train_loss": 0.06250408065678104
+    },
+    {
+      "step": 7,
+      "train_loss": 0.06147507016631301
+    },
+    {
+      "step": 8,
+      "train_loss": 0.06077672110092171
+    },
+    {
+      "step": 9,
+      "train_loss": 0.06028425132097462
+    },
+    {
+      "step": 10,
+      "train_loss": 0.05975242926908418
+    }
+  ],
+  "artifacts": [
+    "C:\\Users\\yoges\\.gemini\\antigravity\\scratch\\banking-risk-copilot\\artifacts\\models\\fraud_nn.joblib"
+  ]
+}

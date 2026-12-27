@@ -1,0 +1,121 @@
+{
+  "task": "fraud_detection",
+  "split_strategy": "chronological_80_20_with_val_threshold_tuning",
+  "train_rows": 16000,
+  "test_rows": 4000,
+  "train_time_range": [
+    "2026-01-01T00:03:24+00:00",
+    "2026-05-25T07:12:45+00:00"
+  ],
+  "test_time_range": [
+    "2026-05-25T07:40:30+00:00",
+    "2026-06-29T23:53:30+00:00"
+  ],
+  "train_fraud_rate": 0.0611,
+  "test_fraud_rate": 0.043,
+  "alert_thresholds": {
+    "low_max": 0.3,
+    "high_min": 0.7
+  },
+  "champion_model": "xgboost",
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression (Baseline)",
+      "model_path": "artifacts\\models\\fraud_logreg.joblib",
+      "metrics": {
+        "threshold": 0.81,
+        "precision": 0.3788,
+        "recall": 0.436,
+        "f1": 0.4054,
+        "pr_auc": 0.4215,
+        "roc_auc": 0.8724,
+        "confusion_matrix": {
+          "tn": 3705,
+          "fp": 123,
+          "fn": 97,
+          "tp": 75
+        }
+      },
+      "metrics_at_alert_threshold": {
+        "threshold": 0.3,
+        "precision": 0.1211,
+        "recall": 0.843,
+        "f1": 0.2118,
+        "pr_auc": 0.4215,
+        "roc_auc": 0.8724,
+        "confusion_matrix": {
+          "tn": 2776,
+          "fp": 1052,
+          "fn": 27,
+          "tp": 145
+        }
+      }
+    },
+    "xgboost": {
+      "display_name": "XGBoost Classifier",
+      "model_path": "artifacts\\models\\fraud_xgboost.joblib",
+      "metrics": {
+        "threshold": 0.68,
+        "precision": 0.4555,
+        "recall": 0.5058,
+        "f1": 0.4793,
+        "pr_auc": 0.4992,
+        "roc_auc": 0.8747,
+        "confusion_matrix": {
+          "tn": 3724,
+          "fp": 104,
+          "fn": 85,
+          "tp": 87
+        }
+      },
+      "metrics_at_alert_threshold": {
+        "threshold": 0.3,
+        "precision": 0.1693,
+        "recall": 0.7384,
+        "f1": 0.2755,
+        "pr_auc": 0.4992,
+        "roc_auc": 0.8747,
+        "confusion_matrix": {
+          "tn": 3205,
+          "fp": 623,
+          "fn": 45,
+          "tp": 127
+        }
+      }
+    },
+    "neural_network": {
+      "display_name": "Neural Network (sklearn_mlp_classifier_fallback)",
+      "model_name": "fraud_nn_mlp",
+      "backend": "sklearn_mlp_classifier_fallback",
+      "model_path": "artifacts\\models\\fraud_nn.joblib",
+      "metrics": {
+        "threshold": 0.23,
+        "precision": 0.4607,
+        "recall": 0.5116,
+        "f1": 0.4848,
+        "pr_auc": 0.4847,
+        "roc_auc": 0.8753,
+        "confusion_matrix": {
+          "tn": 3725,
+          "fp": 103,
+          "fn": 84,
+          "tp": 88
+        }
+      },
+      "metrics_at_alert_threshold": {
+        "threshold": 0.3,
+        "precision": 0.5333,
+        "recall": 0.4651,
+        "f1": 0.4969,
+        "pr_auc": 0.4847,
+        "roc_auc": 0.8753,
+        "confusion_matrix": {
+          "tn": 3758,
+          "fp": 70,
+          "fn": 92,
+          "tp": 80
+        }
+      }
+    }
+  }
+}
