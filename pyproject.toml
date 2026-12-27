@@ -7,10 +7,7 @@ dependencies = [
     "uvicorn",
     "joblib",
     "numpy",
-    "pandas",
     "scikit-learn",
-    "xgboost",
-    # add any other packages imported by src/api.py
 ]
 
 [tool.vercel]
