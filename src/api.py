@@ -36,6 +36,8 @@ from src.features import engineer_credit_features, engineer_fraud_features
 from src.rag import get_rag_assistant
 from src.train_credit import generate_credit_reason_factors, map_credit_recommendation
 from src.train_fraud import generate_fraud_reason_indicators, map_fraud_alert_band
+from pathlib import Path
+from fastapi.responses import HTMLResponse
 
 
 # ---------------------------------------------------------------------------
@@ -375,10 +377,6 @@ def ask_policy(req: PolicyAskRequest) -> PolicyAskResponse:
         retriever_backend=result["retriever_backend"],
         audit_event_id=event_id,
     )
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def root():
-  return {
-      "status": "ok",
-      "docs": "/docs",
-      "health": "/health",
-  }
+    return Path("static/index.html").read_text(encoding="utf-8")
