@@ -26,7 +26,7 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from xgboost import XGBClassifier
+
 
 from config.settings import (
     AUDIT_GROUP_COLUMN,
