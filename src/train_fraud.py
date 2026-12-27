@@ -27,7 +27,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 from sklearn.neural_network import MLPClassifier
-from xgboost import XGBClassifier
+
 
 from config.settings import (
     FRAUD_HIGH_THRESHOLD,
