@@ -1,2 +1,17 @@
+[project]
+name = "ai-detects"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "joblib",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "xgboost",
+    # add any other packages imported by src/api.py
+]
+
 [tool.vercel]
 entrypoint = "src.api:app"
