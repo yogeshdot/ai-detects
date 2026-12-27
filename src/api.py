@@ -375,3 +375,10 @@ def ask_policy(req: PolicyAskRequest) -> PolicyAskResponse:
         retriever_backend=result["retriever_backend"],
         audit_event_id=event_id,
     )
+@app.get("/")
+def root():
+  return {
+      "status": "ok",
+      "docs": "/docs",
+      "health": "/health",
+  }
