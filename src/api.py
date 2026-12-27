@@ -10,7 +10,7 @@ STRICT GOVERNANCE:
 - Advisory-only human-in-the-loop outputs. Never auto-blocks or auto-rejects.
 - Logs PII-free advisory records to SQL `audit_events`.
 """
-
+BASE_DIR = Path(__file__).resolve().parent.parent
 from __future__ import annotations
 
 import json
@@ -379,4 +379,5 @@ def ask_policy(req: PolicyAskRequest) -> PolicyAskResponse:
     )
 @app.get("/", response_class=HTMLResponse)
 def root():
-    return Path("static/index.html").read_text(encoding="utf-8")
+    html_path = BASE_DIR / "static" / "index.html"
+    return html_path.read_text(encoding="utf-8")
