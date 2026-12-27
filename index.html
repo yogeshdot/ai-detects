@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Detects — Risk & Fraud Prototype</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f1f5f9; margin: 0; padding: 24px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; background: #1e293b; color: #38bdf8; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 8px 16px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; cursor: pointer; }
+    .tab.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 12px 0 4px; }
+    input, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f1f5f9; font-size: 0.95rem; }
+    button.submit { width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    button.submit:hover { background: #16a34a; }
+    pre { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.85rem; color: #a5f3fc; margin-top: 16px; white-space: pre-wrap; }
+    .hidden { display: none; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Detects</h1>
+    <p class="subtitle">Working prototype UI · <a href="/docs" target="_blank">Open API Docs (/docs)</a></p>
+    <div id="health" class="badge">Checking API health...</div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('credit', this)">Credit Risk</button>
+      <button class="tab" onclick="showTab('fraud', this)">Fraud Detection</button>
+    </div>
+
+    <div id="credit" class="card">
+      <label>Income</label>
+      <input id="c_income" type="number" value="55000" />
+      <label>Debt</label>
+      <input id="c_debt" type="number" value="18000" />
+      <label>Loan Amount</label>
+      <input id="c_loan" type="number" value="25000" />
+      <label>Tenure (months)</label>
+      <input id="c_tenure" type="number" value="36" />
+      <label>Repayment History (0 to 1)</label>
+      <input id="c_repay" type="number" step="0.01" value="0.82" />
+      <button class="submit" onclick="predictCredit()">Predict Credit Risk</button>
+      <pre id="credit_out">Click "Predict Credit Risk" to see the response.</pre>
+    </div>
+
+    <div id="fraud" class="card hidden">
+      <label>Custom JSON Payload for <code>/predict/fraud</code></label>
+      <textarea id="fraud_json" rows="7">{
+  "amount": 1200.5
+}</textarea>
+      <button class="submit" onclick="predictFraud()">Predict Fraud</button>
+      <pre id="fraud_out">Click "Predict Fraud" to see the response.</pre>
+    </div>
+  </div>
+
+  <script>
+    fetch("/health")
+      .then(r => r.json())
+      .then(d => { document.getElementById("health").textContent = "API Online: " + JSON.stringify(d); })
+      .catch(() => { document.getElementById("health").textContent = "API Health Check Failed"; });
+
+    function showTab(id, btn) {
+      document.getElementById("credit").classList.add("hidden");
+      document.getElementById("fraud").classList.add("hidden");
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(id).classList.remove("hidden");
+      btn.classList.add("active");
+    }
+
+    async function predictCredit() {
+      const out = document.getElementById("credit_out");
+      out.textContent = "Loading...";
+      const payload = {
+        income: Number(document.getElementById("c_income").value),
+        debt: Number(document.getElementById("c_debt").value),
+        loan_amount: Number(document.getElementById("c_loan").value),
+        tenure: Number(document.getElementById("c_tenure").value),
+        repayment_history: Number(document.getElementById("c_repay").value),
+      };
+      const res = await fetch("/predict/credit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function predictFraud() {
+      const out = document.getElementById("fraud_out");
+      out.textContent = "Loading...";
+      try {
+        const payload = JSON.parse(document.getElementById("fraud_json").value);
+        const res = await fetch("/predict/fraud", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        out.textContent = JSON.stringify(await res.json(), null, 2);
+      } catch (e) {
+        out.textContent = "Invalid JSON: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
